@@ -1,0 +1,163 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Rahul Media Hub</title>
+<meta name="claude:search" content="A one-page website for Rahul Media Hub, a video editing, advertising and creative media business, in black and gold with its banner. Visitors see six services and the four-step process, then get in touch by WhatsApp or phone.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Manrope:wght@400;500;700&display=swap">
+<style>
+/* Layout: one dark look taken from the banner; banner first, then headline, six services, four steps, contact; contact bar fixed on phones */
+:root{
+  color-scheme:dark;
+  --bg:#000000; --soft:#0e0c08; --fg:#f5f2ea; --muted:#bab4a6; --line:#322a17;
+  --gold:#fabd33; --gold-light:#ffd97a; --gold-deep:#c98f17; --on-gold:#140e00;
+  --display:"Playfair Display",Georgia,serif;
+  --body:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--body);padding-bottom:76px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.16;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.9rem,5.5vw,2.7rem);color:var(--gold)}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:16px;border-bottom:1px solid var(--line)}
+.brand{font:700 1.3rem var(--display);color:var(--gold)}
+nav{display:none;gap:28px}
+nav a{text-decoration:none;color:var(--muted);font-weight:700}
+nav a:hover{color:var(--gold)}
+
+.hero{padding-block:16px 56px;text-align:center}
+.banner{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+h1{font-size:clamp(2.1rem,7vw,3.4rem);max-width:19ch;margin:36px auto 0}
+h1 em{color:var(--gold)}
+.lead{margin:16px auto 0;max-width:48ch;color:var(--muted);font-size:1.05rem}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:50px;padding:0 26px;border-radius:4px;border:1px solid var(--gold);font:700 .95rem var(--body);text-decoration:none;cursor:pointer;background:transparent;color:var(--gold-light)}
+.btn.solid{background:linear-gradient(135deg,var(--gold-light),var(--gold) 45%,var(--gold-deep));border-color:var(--gold);color:var(--on-gold)}
+.btn:hover{filter:brightness(1.1)}
+
+.soft{background:var(--soft);border-block:1px solid var(--line)}
+section.block{padding-block:60px}
+.intro{margin-top:10px;color:var(--muted)}
+.services{list-style:none;margin:28px 0 0;padding:0;display:grid;column-gap:48px}
+.services li{border-top:1px solid var(--line);padding-block:20px;min-width:0}
+.services h3{font-size:1.35rem;margin-bottom:4px}
+.services p{color:var(--muted)}
+
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:28px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--gold-deep);padding-top:14px}
+.steps li::before{content:counter(s);display:block;font:italic 700 2.1rem var(--display);color:var(--gold);line-height:1.1}
+.steps h3{font-size:1.25rem;margin-block:8px 4px}
+.steps p{color:var(--muted)}
+
+.contact{padding-block:64px;text-align:center}
+.number{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-top:26px;font:700 1.6rem var(--display);user-select:all}
+.copy{font:700 .8rem var(--body);background:none;color:var(--gold);border:1px solid var(--line);padding:8px 14px;border-radius:4px;cursor:pointer;user-select:none}
+
+footer{padding-block:24px;color:var(--muted);font-size:.9rem;text-align:center;border-top:1px solid var(--line)}
+
+.dock{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--bg);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:5}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:4px;font-weight:700;font-size:.9rem;text-align:center;z-index:6}
+
+@media (min-width:760px){
+  nav{display:flex}
+  .services{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .dock{display:none}
+  body{padding-bottom:0}
+  .toast{bottom:24px}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">Rahul Media Hub</div>
+    <nav><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+  </header>
+  <div class="hero">
+    <img class="banner" src="banner.jpg" width="1536" height="1024" alt="Rahul Media Hub. Video editing, advertising, creative media. Create, edit, promote.">
+    <h1>Videos and creatives that get your brand <em>noticed.</em></h1>
+    <p class="lead">Video editing, advertisement design, reels, YouTube content, posters and brand promotion in one place.</p>
+    <div class="actions">
+      <a class="btn solid" href="#contact" data-wa>Chat on WhatsApp</a>
+      <a class="btn" href="#contact" data-call>Call us</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="soft">
+    <section class="block wrap" id="services">
+      <h2>Our services</h2>
+      <p class="intro">Pick what you need, one job or a full package.</p>
+      <ul class="services">
+        <li><h3>Video editing</h3><p>Your raw footage turned into a clean video with text, music and effects.</p></li>
+        <li><h3>Advertisement design</h3><p>Ad creatives and video ads that show your offer clearly.</p></li>
+        <li><h3>Instagram reels</h3><p>Short vertical videos with captions and music, ready to post.</p></li>
+        <li><h3>YouTube content</h3><p>Videos for your channel, edited and ready to upload.</p></li>
+        <li><h3>Poster design</h3><p>Posters for offers, events and festivals, for print or WhatsApp.</p></li>
+        <li><h3>Brand promotion</h3><p>Promotion on social media so more people hear about your business.</p></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="block wrap" id="process">
+    <h2>How we work</h2>
+    <ol class="steps">
+      <li><h3>Share</h3><p>Send us your idea, photos or raw footage on WhatsApp.</p></li>
+      <li><h3>Plan</h3><p>We agree on the style, the price and the delivery date.</p></li>
+      <li><h3>Edit</h3><p>We make the first draft and you tell us what to change.</p></li>
+      <li><h3>Promote</h3><p>You get the final files, and we help promote them if you want.</p></li>
+    </ol>
+  </section>
+</main>
+
+<div class="soft" id="contact">
+  <div class="wrap contact">
+    <h2>Create. Edit. Promote.</h2>
+    <p class="lead">Tell us what you want made.</p>
+    <div class="number"><span id="number">+91 75687 69276</span><button class="copy" id="copy" type="button">Copy</button></div>
+    <div class="actions">
+      <a class="btn solid" href="#contact" data-wa>Chat on WhatsApp</a>
+      <a class="btn" href="#contact" data-call>Call us</a>
+    </div>
+  </div>
+</div>
+
+<footer class="wrap">© 2026 Rahul Media Hub</footer>
+
+<div class="dock">
+  <a class="btn solid" href="#contact" data-wa>WhatsApp</a>
+  <a class="btn" href="#contact" data-call>Call</a>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+// Country code + number, digits only
+const PHONE = "917568769276";
+
+const toast = document.getElementById("toast");
+let timer;
+function say(msg){
+  toast.textContent = msg; toast.hidden = false;
+  clearTimeout(timer); timer = setTimeout(() => toast.hidden = true, 2600);
+}
+
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = "https://wa.me/" + PHONE; a.target = "_blank"; a.rel = "noopener";
+});
+document.querySelectorAll("[data-call]").forEach(a => a.href = "tel:+" + PHONE);
+
+document.getElementById("copy").addEventListener("click", () => {
+  const select = () => {
+    getSelection().selectAllChildren(document.getElementById("number"));
+    say("Number selected, copy it from the menu");
+  };
+  navigator.clipboard ? navigator.clipboard.writeText("+" + PHONE).then(() => say("Number copied"), select) : select();
+});
+</script>
+
+</body></html>
